@@ -57,16 +57,24 @@ export const Sidebar: React.FC<SidebarProps> = ({
 }) => {
   return (
     <aside
-      className={`fixed top-0 left-0 h-screen z-40 bg-white dark:bg-slate-900 border-r border-slate-200/80 dark:border-slate-800 transition-all duration-300 flex flex-col justify-between ${
+      className={`fixed top-0 left-0 h-screen z-40 bg-white dark:bg-slate-900 border-r border-slate-200/80 dark:border-slate-800 transition-all duration-300 flex flex-col justify-between overflow-x-hidden ${
         collapsed ? 'w-20' : 'w-64'
       }`}
     >
       {/* Brand Header */}
-      <div>
-        <div className="h-16 flex items-center justify-between px-4 border-b border-slate-100 dark:border-slate-800/80">
-          <div className="flex items-center gap-3 overflow-hidden">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-teal-700 via-teal-500 to-emerald-400 flex items-center justify-center text-white shadow-glow-teal shrink-0">
-              <Sparkles className="w-5 h-5 text-white" />
+      <div className="flex-1 flex flex-col min-h-0">
+        <div
+          className={`h-16 flex items-center justify-between border-b border-slate-100 dark:border-slate-800/80 shrink-0 ${
+            collapsed ? 'px-2 gap-1' : 'px-4'
+          }`}
+        >
+          <div className="flex items-center gap-3 overflow-hidden min-w-0">
+            <div
+              className={`rounded-xl bg-gradient-to-tr from-teal-700 via-teal-500 to-emerald-400 flex items-center justify-center text-white shadow-glow-teal shrink-0 ${
+                collapsed ? 'w-8 h-8' : 'w-10 h-10'
+              }`}
+            >
+              <Sparkles className={collapsed ? 'w-4 h-4 text-white' : 'w-5 h-5 text-white'} />
             </div>
             {!collapsed && (
               <div className="min-w-0">
@@ -85,7 +93,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
           <button
             onClick={onToggleCollapse}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shrink-0"
             title={collapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
           >
             {collapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
@@ -93,7 +101,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
 
         {/* Navigation Items */}
-        <div className="p-3 space-y-1">
+        <div className="p-3 space-y-1 flex-1 overflow-y-auto">
           <div className="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
             {!collapsed ? 'Telemetry & Modules' : '•••'}
           </div>

@@ -98,23 +98,25 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
 
   return (
     <header
-      className={`fixed top-0 right-0 h-16 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 transition-all duration-300 flex items-center justify-between px-6 ${
+      className={`fixed top-0 right-0 h-16 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 transition-all duration-300 flex items-center justify-between gap-2 sm:gap-3 px-3 sm:px-4 lg:px-6 ${
         collapsed ? 'left-20' : 'left-64'
       }`}
     >
-      {/* Left: Brand Tag & Search Bar */}
-      <div className="flex items-center gap-4 flex-1 max-w-xl">
-        <div className="hidden lg:flex items-center gap-2">
-          <span className="font-bold text-sm tracking-tight text-slate-800 dark:text-slate-100">
-            GeoPulse
-          </span>
-          <span className="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-teal-50 dark:bg-teal-950/80 text-teal-700 dark:text-teal-300 border border-teal-200/60 dark:border-teal-800/40">
-            Enterprise Intelligence
-          </span>
-        </div>
+      {/* Left: Brand Tag (when collapsed) & Search Bar */}
+      <div className="flex items-center gap-2 lg:gap-3 flex-1 min-w-0 max-w-md">
+        {collapsed && (
+          <div className="hidden lg:flex items-center gap-2 shrink-0">
+            <span className="font-bold text-sm tracking-tight text-slate-800 dark:text-slate-100">
+              GeoPulse
+            </span>
+            <span className="hidden 2xl:inline-flex px-2 py-0.5 text-[11px] font-semibold rounded-full bg-teal-50 dark:bg-teal-950/80 text-teal-700 dark:text-teal-300 border border-teal-200/60 dark:border-teal-800/40">
+              Enterprise Intelligence
+            </span>
+          </div>
+        )}
 
         {/* Global Search Bar */}
-        <div ref={searchRef} className="relative flex-1">
+        <div ref={searchRef} className="relative flex-1 min-w-0">
           <div className="relative">
             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
             <input
@@ -126,7 +128,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
               }}
               onFocus={() => setShowSearchDropdown(true)}
               placeholder="Search 42 stores, retail zones, postal codes..."
-              className="w-full pl-9 pr-4 py-1.5 text-xs bg-slate-100/80 dark:bg-slate-800/80 text-slate-900 dark:text-white rounded-lg border border-transparent focus:border-teal-500 focus:bg-white dark:focus:bg-slate-900 focus:outline-none transition-all placeholder:text-slate-400"
+              className="w-full min-w-0 pl-9 pr-3 py-1.5 text-xs bg-slate-100/80 dark:bg-slate-800/80 text-slate-900 dark:text-white rounded-lg border border-transparent focus:border-teal-500 focus:bg-white dark:focus:bg-slate-900 focus:outline-none transition-all placeholder:text-slate-400"
             />
           </div>
 
@@ -173,14 +175,14 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
       </div>
 
       {/* Right Controls */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
         {/* Date Range Selector */}
-        <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 bg-slate-100/80 dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700/60 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200">
-          <Calendar className="w-3.5 h-3.5 text-slate-500" />
+        <div className="hidden lg:flex items-center gap-1 px-2 py-1.5 bg-slate-100/80 dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700/60 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200 shrink-0">
+          <Calendar className="w-3.5 h-3.5 text-slate-500 shrink-0" />
           <select
             value={dateRange}
             onChange={(e) => onChangeDateRange(e.target.value)}
-            className="bg-transparent border-0 focus:outline-none cursor-pointer pr-1 text-xs"
+            className="bg-transparent border-0 focus:outline-none cursor-pointer pr-1 text-xs max-w-[115px] truncate"
           >
             <option value="Last 7 Days">Last 7 Days</option>
             <option value="Last 30 Days">Last 30 Days</option>
@@ -190,12 +192,12 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
         </div>
 
         {/* Region Selector */}
-        <div className="hidden md:flex items-center gap-1.5 px-3 py-1.5 bg-slate-100/80 dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700/60 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200">
-          <MapPin className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" />
+        <div className="hidden xl:flex items-center gap-1 px-2 py-1.5 bg-slate-100/80 dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700/60 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200 shrink-0">
+          <MapPin className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400 shrink-0" />
           <select
             value={region}
             onChange={(e) => onChangeRegion(e.target.value)}
-            className="bg-transparent border-0 focus:outline-none cursor-pointer pr-1 text-xs"
+            className="bg-transparent border-0 focus:outline-none cursor-pointer pr-1 text-xs max-w-[140px] truncate"
           >
             <option value="Greater Boston Metro Area">Greater Boston Metro Area</option>
             <option value="Back Bay">Back Bay Core</option>
@@ -211,17 +213,17 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
         {/* Live Telemetry Radar Pill */}
         <button
           onClick={onToggleLiveTelemetry}
-          className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition-all ${
+          className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg border text-xs font-semibold transition-all shrink-0 whitespace-nowrap ${
             isLiveTelemetry
               ? 'bg-teal-50 text-teal-800 border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800'
               : 'bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700'
           }`}
           title={isLiveTelemetry ? 'Pause Live Telemetry Stream' : 'Resume Live Telemetry Stream'}
         >
-          <span className={`w-2 h-2 rounded-full ${isLiveTelemetry ? 'bg-emerald-500 animate-ping' : 'bg-slate-400'}`} />
-          <span className="hidden lg:inline">{isLiveTelemetry ? 'LIVE' : 'PAUSED'}</span>
+          <span className={`w-2 h-2 rounded-full shrink-0 ${isLiveTelemetry ? 'bg-emerald-500 animate-ping' : 'bg-slate-400'}`} />
+          <span className="hidden 2xl:inline">{isLiveTelemetry ? 'LIVE' : 'PAUSED'}</span>
           {isLiveTelemetry && (
-            <span className="text-[10px] font-mono text-teal-600 dark:text-teal-400">
+            <span className="hidden sm:inline text-[10px] font-mono text-teal-600 dark:text-teal-400">
               +{liveInflowRate}/s
             </span>
           )}
@@ -231,33 +233,34 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
         {onTriggerSurge && (
           <button
             onClick={onTriggerSurge}
-            className="hidden xl:flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-900/50 text-xs font-semibold transition-all"
+            className="hidden xl:flex items-center gap-1 px-2 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-900/50 text-xs font-semibold transition-all shrink-0 whitespace-nowrap"
             title="Synthesize an instant real-time footfall surge at Back Bay"
           >
-            <span>⚡ Simulate Surge</span>
+            <span className="hidden 2xl:inline">⚡ Simulate Surge</span>
+            <span className="xl:inline 2xl:hidden">⚡ Surge</span>
           </button>
         )}
 
         {/* API Connection Indicator Pill */}
         <button
           onClick={() => setShowApiModal(true)}
-          className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition-all ${
+          className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg border text-xs font-semibold transition-all shrink-0 whitespace-nowrap ${
             apiConnected
               ? 'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800'
               : 'bg-rose-50 text-rose-800 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800'
           }`}
           title="Configure API Connection"
         >
-          <span className={`w-2 h-2 rounded-full ${apiConnected ? 'bg-emerald-500 animate-pulse' : 'bg-rose-500'}`} />
-          <span className="hidden sm:inline">API</span>
-          <span className="text-[10px] opacity-80">{apiConnected ? 'Connected' : 'Offline'}</span>
+          <span className={`w-2 h-2 rounded-full shrink-0 ${apiConnected ? 'bg-emerald-500 animate-pulse' : 'bg-rose-500'}`} />
+          <span className="hidden 2xl:inline">API</span>
+          <span className="hidden md:inline text-[10px] opacity-80">{apiConnected ? 'Connected' : 'Offline'}</span>
         </button>
 
         {/* Notification Bell Dropdown */}
-        <div ref={notifRef} className="relative">
+        <div ref={notifRef} className="relative shrink-0">
           <button
             onClick={() => setShowNotifications(!showNotifications)}
-            className="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 relative transition-colors"
+            className="p-1.5 sm:p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 relative transition-colors"
             title="Spatial Alerts & Notifications"
           >
             <Bell className="w-4 h-4" />
@@ -313,18 +316,21 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
         {/* Dark Mode Toggle */}
         <button
           onClick={onToggleDarkMode}
-          className="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+          className="p-1.5 sm:p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shrink-0"
           title={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
         >
           {darkMode ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-600" />}
         </button>
 
         {/* User Profile Badge */}
-        <div className="flex items-center gap-2.5 pl-2 border-l border-slate-200 dark:border-slate-800">
-          <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-slate-800 to-teal-600 text-white font-bold text-xs flex items-center justify-center ring-2 ring-teal-500/30">
+        <div
+          className="flex items-center gap-2 pl-2 border-l border-slate-200 dark:border-slate-800 shrink-0"
+          title="Sarah Jenkins • Chief Retail Strategist"
+        >
+          <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-slate-800 to-teal-600 text-white font-bold text-xs flex items-center justify-center ring-2 ring-teal-500/30 shrink-0">
             SJ
           </div>
-          <div className="hidden xl:block text-left">
+          <div className="hidden 2xl:block text-left whitespace-nowrap">
             <div className="text-xs font-bold text-slate-900 dark:text-white leading-tight">
               Sarah Jenkins
             </div>
