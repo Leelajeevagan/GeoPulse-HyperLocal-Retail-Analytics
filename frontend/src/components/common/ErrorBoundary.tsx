@@ -27,7 +27,7 @@ export class ErrorBoundary extends Component<Props, State> {
   public render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-slate-900 text-white flex items-center justify-center p-6">
+        <div className="min-h-screen bg-slate-900 text-white flex items-center justify-center p-6" role="alert">
           <div className="max-w-md w-full p-6 rounded-2xl bg-slate-800 border border-rose-500/30 text-center shadow-2xl">
             <div className="w-12 h-12 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center mx-auto mb-4">
               <AlertTriangle className="w-6 h-6" />
@@ -37,6 +37,7 @@ export class ErrorBoundary extends Component<Props, State> {
               {this.state.error?.message || 'An unexpected rendering issue occurred. Click below to reload.'}
             </p>
             <button
+              type="button"
               onClick={() => {
                 this.setState({ hasError: false, error: null });
                 window.location.reload();

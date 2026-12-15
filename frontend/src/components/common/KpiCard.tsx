@@ -86,7 +86,10 @@ export const KpiCard: React.FC<KpiCardProps> = ({
           <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 leading-snug">
             {title}
           </h4>
-          <div className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 shadow-sm ${schemeColors[colorScheme]}`}>
+          <div
+            className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 shadow-sm ${schemeColors[colorScheme]}`}
+            aria-hidden="true"
+          >
             <Icon className="w-5 h-5" />
           </div>
         </div>
