@@ -259,9 +259,12 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
         {/* Notification Bell Dropdown */}
         <div ref={notifRef} className="relative shrink-0">
           <button
+            type="button"
             onClick={() => setShowNotifications(!showNotifications)}
             className="p-1.5 sm:p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 relative transition-colors"
             title="Spatial Alerts & Notifications"
+            aria-label="Toggle spatial alerts and notifications"
+            aria-expanded={showNotifications}
           >
             <Bell className="w-4 h-4" />
             {activeAlerts.length > 0 && (
@@ -315,9 +318,11 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
 
         {/* Dark Mode Toggle */}
         <button
+          type="button"
           onClick={onToggleDarkMode}
           className="p-1.5 sm:p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shrink-0"
           title={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+          aria-label={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
         >
           {darkMode ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-600" />}
         </button>
