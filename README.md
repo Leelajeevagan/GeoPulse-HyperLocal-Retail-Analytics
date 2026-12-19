@@ -124,10 +124,14 @@ It features interactive geospatial demand mapping, pedestrian trajectory forecas
 ### 1. Backend Setup
 ```bash
 cd backend
+python -m venv .venv
+# On Windows: .venv\Scripts\activate
+# On macOS/Linux: source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m app.database.seed_data
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
+Verify backend readiness at `http://127.0.0.1:8000/api/health`.
 
 ### 2. Frontend Setup
 ```bash
